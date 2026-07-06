@@ -1,22 +1,25 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import { AuthLayout, MainLayout } from "@pages/layouts";
-import Home from "@pages/Home"
+import Home from "@pages/Home";
+import { RepetitionsPage } from "@/pages/Repetition";
 
-function Router(){
-return <Routes>
-    <Route element={<MainLayout/>}>
-    <Route index element={<Home />} />
-    </Route>
-  
+export function Router() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<RepetitionsPage />}>
+          <Route index element={<Home />} />
+          <Route path="repetition" element={<RepetitionsPage />} />
+        </Route>
 
-  <Route element={<AuthLayout />}>
-    <Route path="login" element={<Login />} />
-    <Route path="register" element={<Register />} />
-  </Route>
-
-</Routes>
+        <Route element={<AuthLayout />}>
+          <Route path="login" element={<div>LOGIN</div>} />
+          <Route path="register" element={<div>REGISTRATION</div>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
 
 // async function loggingMiddleware(
 //   { request, context },
@@ -31,8 +34,7 @@ return <Routes>
 //   console.log(
 //     `${new Date().toISOString()} (${duration}ms)`,
 //   );
-  
+
 // }
 
 // export const clientMiddleware = [loggingMiddleware];
-

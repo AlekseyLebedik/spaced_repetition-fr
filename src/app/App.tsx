@@ -1,9 +1,12 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './globals.css'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 
-createRoot(document.getElementById('root')!).render(
+import { Provider } from "./providers";
+
+import "./globals.css";
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <div className='bg-amber-300'>sksk</div>
+    <Provider />
   </StrictMode>,
-)
+);

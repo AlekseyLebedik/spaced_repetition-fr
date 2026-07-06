@@ -1,1 +1,9 @@
+@font-face {
+  font-family: "Allura";
+  src: local("Allura"), url("./assets/fonts/Allura/Allura-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
 @import "tailwindcss";
